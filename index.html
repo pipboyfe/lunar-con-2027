@@ -10,547 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <style>
-    :root {
-      --night: #161B2E;
-      --night-2: #202844;
-      --ember: #B8452F;
-      --ember-light: #D9694D;
-      --gold: #C9A227;
-      --snow: #F7F5F0;
-      --ink: #1F2430;
-      --mist: #6B7280;
-      --line: #E4E0D6;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      color: var(--ink);
-      background: var(--snow);
-      line-height: 1.6;
-    }
-
-    h1,
-    h2,
-    .display {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      margin: 0;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .wrap {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(22, 27, 46, 0.94);
-      backdrop-filter: blur(6px);
-      padding: 14px 0;
-    }
-
-    nav .wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    nav .brand {
-      color: var(--snow);
-      font-family: 'Fraunces', serif;
-      font-size: 18px;
-    }
-
-    nav .links {
-      display: flex;
-      gap: 28px;
-    }
-
-    nav .links a {
-      color: #C7C9D9;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    nav .links a:hover {
-      color: var(--snow);
-    }
-
-    .hero {
-      background:
-        linear-gradient(180deg, rgba(22, 27, 46, 0.90) 0%, rgba(22, 27, 46, 0.78) 45%, rgba(22, 27, 46, 0.96) 100%),
-        url('chicago_skyline.jpg') center bottom / cover no-repeat;
-      color: var(--snow);
-      padding: 90px 0 70px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero .wrap {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-    }
-
-    .ram-icon {
-      display: block;
-      margin: 0 auto 14px;
-    }
-
-    .hero .eyebrow {
-      color: var(--ember-light);
-      font-size: 22px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 58px);
-      line-height: 1.08;
-      margin-bottom: 20px;
-    }
-
-    .hero p.sub {
-      color: #C7C9D9;
-      font-size: 18px;
-      max-width: 520px;
-      margin: 0 auto 34px;
-    }
-
-    .hero .cta-row {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .weather-chip {
-      margin-top: 22px;
-      font-size: 13px;
-      color: #C7C9D9;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 26px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-      border: 1px solid transparent;
-      transition: opacity .15s;
-    }
-
-    .btn:hover {
-      opacity: 0.85;
-    }
-
-    .btn-primary {
-      background: var(--ember);
-      color: var(--snow);
-    }
-
-    .btn-ghost {
-      border-color: rgba(247, 245, 240, 0.35);
-      color: var(--snow);
-    }
-
-    section {
-      padding: 72px 0;
-    }
-
-    section.alt {
-      background: #F0ECE3;
-    }
-
-    .section-head {
-      max-width: 560px;
-      margin-bottom: 40px;
-    }
-
-    .section-head .kicker {
-      color: var(--ember);
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-
-    .section-head h2 {
-      font-size: 30px;
-    }
-
-    .section-head p {
-      color: var(--mist);
-      margin-top: 10px;
-    }
-
-    .news-post {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 32px;
-      max-width: 680px;
-    }
-
-    .news-date {
-      color: var(--mist);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 16px;
-    }
-
-    .news-post h3 {
-      font-family: 'Fraunces', serif;
-      font-size: 20px;
-      margin: 30px 0 10px;
-    }
-
-    .news-post h3:first-of-type {
-      margin-top: 0;
-    }
-
-    .news-post p {
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .venmo-box {
-      margin-top: 16px;
-      display: inline-block;
-    }
-
-    .venmo-qr {
-      display: block;
-      width: 180px;
-      height: 180px;
-      object-fit: contain;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 10px;
-    }
-
-    .venmo-caption {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--mist);
-      text-align: center;
-    }
-
-    .rsvp-lists {
-      display: flex;
-      gap: 32px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .rsvp-list {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .rsvp-list-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ember);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .rsvp-list ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .rsvp-list li {
-      font-size: 14px;
-      padding: 6px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .rsvp-list li:first-child {
-      border-top: none;
-    }
-
-    .hotel-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 28px;
-      max-width: 560px;
-    }
-
-    .hotel-name {
-      font-family: 'Fraunces', serif;
-      font-size: 22px;
-      margin-bottom: 4px;
-    }
-
-    .hotel-meta {
-      color: var(--mist);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
-
-    .hotel-details {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 24px;
-    }
-
-    .hotel-details li {
-      font-size: 14px;
-      padding: 8px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .hotel-details li:first-child {
-      border-top: none;
-    }
-
-    .hotel-details .deadline {
-      color: var(--ember);
-      font-weight: 600;
-    }
-
-    .schedule-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
-    .day-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 22px;
-    }
-
-    .day-card .day-label {
-      font-family: 'Fraunces', serif;
-      font-size: 20px;
-      margin-bottom: 6px;
-    }
-
-    .day-card .day-note {
-      color: var(--mist);
-      font-size: 14px;
-    }
-
-    .day-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 14px 0 0;
-    }
-
-    .day-card li {
-      font-size: 14px;
-      padding: 6px 0;
-      border-top: 1px solid var(--line);
-      color: var(--ink);
-    }
-
-    .day-card li:first-child {
-      border-top: none;
-    }
-
-    .day-card li.tbd {
-      color: var(--mist);
-      font-style: italic;
-    }
-
-    .day-subhead {
-      font-size: 11px;
-      color: var(--ember);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 3px;
-    }
-
-    .day-card.early-bird {
-      background: #FBF6E7;
-      border-color: var(--gold);
-    }
-
-    .day-badge {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--night);
-      font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-
-    .meeple-row {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .game-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .game-chip {
-      display: inline-block;
-      background: #fff;
-      border: 1.5px solid var(--ember-light);
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 14px;
-      text-decoration: none;
-      transition: border-color .15s, background .15s;
-    }
-
-    .game-chip::after {
-      content: ' ↗';
-      font-size: 11px;
-      color: var(--mist);
-    }
-
-    .game-chip:hover {
-      border-color: var(--ember);
-      background: #FFF6F3;
-    }
-
-    .game-chip:hover::after {
-      color: var(--ember);
-    }
-
-    .game-chip .who {
-      color: var(--mist);
-      font-size: 12px;
-      margin-left: 6px;
-    }
-
-    .game-note {
-      color: var(--mist);
-      font-size: 12px;
-      margin-top: 14px;
-    }
-
-    form {
-      max-width: 520px;
-    }
-
-    .field {
-      margin-bottom: 18px;
-    }
-
-    label {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      font-family: 'Inter', sans-serif;
-      font-size: 15px;
-      background: #fff;
-      color: var(--ink);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 80px;
-    }
-
-    fieldset {
-      border: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .radio-row {
-      display: flex;
-      gap: 14px 20px;
-      flex-wrap: wrap;
-    }
-
-    .radio-row label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 400;
-    }
-
-    .radio-row input {
-      width: auto;
-    }
-
-    .hidden {
-      position: absolute;
-      left: -9999px;
-    }
-
-    .form-success {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 26px 28px;
-      max-width: 520px;
-    }
-
-    .form-success .display {
-      color: var(--ember);
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .form-success p {
-      color: var(--mist);
-      margin: 0;
-    }
-
-    footer {
-      background: var(--night);
-      color: #C7C9D9;
-      padding: 50px 0;
-      font-size: 14px;
-    }
-
-    footer .wrap {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    footer a {
-      color: var(--snow);
-      text-decoration: underline;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
@@ -593,47 +53,28 @@
       </div>
       <div class="news-feed">
         <article class="news-post">
+          <div class="news-date">Dec 12, 2026</div>
+
+          <h3>Three Tables, Three Vibes</h3>
+          <p>With this many of us this year, we're setting up a little differently: three tables, three different
+            energy levels, so you can pick your own adventure. One table's going heavyweight, a real brain-burner you
+            sit down and commit to (Jeff and Mike will be right there to walk you through it). One's medium weight,
+            still got some meat on it, same deal, we'll get you rolling. And one's just good, clean fun, think Flip 7,
+            Wingspan, Mahjong, the stuff most of us could play half-asleep at this point. No wrong answer here. Plant
+            yourself wherever sounds fun, and tables aren't locked in for the weekend either, hop around as the mood
+            strikes.</p>
+
+          <h3>Room for a Few More (Just Ask First)</h3>
+          <p>Lunar Con's growing a little this year, and we love that people are excited to bring friends in on it. One
+            quick ask: loop in Jeff or Mike before you tell someone "come on down," not after, space is genuinely tight
+            (three tables, sixteen seats total), so we need to check there's room before anyone's locked in. Good news
+            is, since most of us aren't there the full four days, there's usually more wiggle room on a given day than
+            it looks like on paper, so don't be shy about asking, just ask first. Don't have anyone in mind? No worries,
+            we'll see if another family wants the extra spot.</p>
+        </article>
+
+        <article class="news-post">
           <div class="news-date">Oct 25, 2026</div>
-
-          <h3>The list is in!</h3>
-          <p>Here's where things stand for who's pulling up a chair this year. If you're still on the fence, no
-            pressure, but the sooner we've got a real number, the easier it is to plan table space (and figure out how
-            many copies of things like Brass we actually need). Family's always welcome to show up whenever the spirit
-            moves you. This is just so nobody's standing around waiting for a seat.</p>
-          <div class="rsvp-lists">
-            <div class="rsvp-list">
-              <div class="rsvp-list-label">Confirmed</div>
-              <ul>
-                <li>Jennifer White</li>
-                <li>Jonathan Cojuangco + Family</li>
-                <li>Camille Roubik +1</li>
-                <li>Jason Robinson</li>
-                <li>Caitlin Hanschmann</li>
-                <li>Jeff Hanschmann</li>
-                <li>Donnie Dupaya + Family</li>
-                <li>Donovan Dikitanan +1</li>
-                <li>Nicole Cojuangco</li>
-                <li>Rachele Robinson</li>
-                <li>Robert "Bob" Cruz</li>
-                <li>Sam Mezzina</li>
-                <li>Metallo Family</li>
-                <li>Robbie Lopez</li>
-                <li>Michael Robinson</li>
-              </ul>
-            </div>
-            <div class="rsvp-list">
-              <div class="rsvp-list-label">Tentative</div>
-              <ul>
-                <li>Ai-Ai Cojuangco</li>
-
-              </ul>
-            </div>
-          </div>
-
-          <h3>Bringing the Gang</h3>
-          <p>Lunar Con's growing a little this year. Got a friend or two who'd fit right in for a weekend of games and
-            chaos? Let Jeff or Mike know via text or email so we can keep a solid head count. Don't have anyone in mind?
-            No worries, just let us know and we'll see if another family wants the extra spot.</p>
 
           <h3>Chip In (Totally Optional, for Now)</h3>
           <p>Keeping a house full of us happy, caffeinated, and moving for four days isn't free. If you're able, we're
@@ -645,6 +86,7 @@
           </div>
         </article>
       </div>
+      <a class="archive-link" href="updates.html">See past updates →</a>
     </div>
   </section>
 
@@ -674,9 +116,10 @@
       <div class="section-head">
         <div class="kicker">Dates locked</div>
         <h2>Schedule</h2>
-        <p>Feb 11–14 is official. Three tables - two seating six, one seating four - and a deep library to pull from. We
-          don't pin games to time slots; whatever's calling the room wins, and fan favorites have a way of fighting
-          their way back to the table no matter what day it is.</p>
+        <p>Feb 11–14 is official. Three tables - two seating six, one seating four - split into three weight classes:
+          heavy, medium, and light. Each table kicks off with a hard 9:00 AM start where whoever's up first picks the
+          game for that table's weight (Jeff and Mike will be right there to teach it); after that it's open gaming,
+          and tables aren't locked in for the day, hop around as the mood strikes.</p>
       </div>
       <div class="schedule-grid">
         <div class="day-card early-bird">
@@ -701,7 +144,7 @@
           <div class="day-label">Day 2</div>
           <div class="day-note">Fri, Feb 12 · Full day</div>
           <ul>
-            <li class="tbd">Early game: 1st Up, 1st Choice</li>
+            <li class="tbd">9:00 AM - Early game: 1st Up, 1st Choice</li>
             <li class="tbd">Schedule: Open Gaming</li>
           </ul>
         </div>
@@ -709,7 +152,7 @@
           <div class="day-label">Day 3</div>
           <div class="day-note">Sat, Feb 13 · Full day</div>
           <ul>
-            <li class="tbd">Early game: 1st Up, 1st Choice</li>
+            <li class="tbd">9:00 AM - Early game: 1st Up, 1st Choice</li>
             <li class="tbd">Schedule: Open Gaming</li>
           </ul>
         </div>
@@ -717,8 +160,9 @@
           <div class="day-label">Final Day</div>
           <div class="day-note">Sun, Feb 14 · Late night OK - Mon's a holiday</div>
           <ul>
-            <li>🏈 Super Bowl LXI - 5:30 CST - with a twist!</li>
+            <li class="tbd">9:00 AM - Early game: 1st Up, 1st Choice</li>
             <li class="tbd">Schedule: Open Gaming</li>
+            <li>🏈 Super Bowl LXI - 5:30 CST - with a twist!</li>
           </ul>
         </div>
       </div>
